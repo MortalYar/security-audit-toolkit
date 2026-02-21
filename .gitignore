@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+report.json
+test_project/
+auth.log
