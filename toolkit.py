@@ -137,18 +137,27 @@ class SecurityAuditor:
     @timer
     def run(self, headers, code_dir, log_file):
         # 1. HeaderScanner
-        scannerHead = HeaderScanner()
-        scannerHead.scan(headers)
-        self.all_findings.extend(scannerHead.get_findings())
+        try:
+            hs = HeaderScanner()
+            hs.scan(headers)
+            self.all_findings.extend(hs.get_findings())
+        except Exception as e:
+            print(f"HeaderScanner failed: {e}")
         # 2. SecretScanner
-        scannerSecret = SecretScanner(code_dir)
-        scannerSecret.scan()
-        self.all_findings.extend(scannerSecret.get_findings())
+        try:
+            ss = SecretScanner(code_dir)
+            ss.scan()
+            self.all_findings.extend(ss.get_findings())
+        except Exception as e:
+            print(f"SecretScanner failed: {e}")
         # 3. LogAnalyzer
-        analyzer = LogAnalyzer(log_file)
-        analyzer.scan()
-        self.all_findings.extend(analyzer.get_findings())
-    
+        try:
+            la = LogAnalyzer(log_file)
+            la.scan()
+            self.all_findings.extend(la.get_findings())
+        except Exception as e:
+            print(f"LogAnalyzer failed: {e}")
+
     def print_report(self):
         count_crit = 0
         count_high = 0
